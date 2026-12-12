@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f4858">
+  <title>학원비 정리</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== 이번 달 ===== -->
+  <section id="tab-month" class="tab active">
+    <header class="top">
+      <div class="month-nav">
+        <button id="prev" class="nav" aria-label="이전 달">‹</button>
+        <h1 id="month-title"></h1>
+        <button id="next" class="nav" aria-label="다음 달">›</button>
+      </div>
+      <nav id="kids"></nav>
+      <div id="totals"></div>
+    </header>
+
+    <main>
+      <div id="empty" class="empty-box"></div>
+      <div id="cards"></div>
+      <button id="add-row" class="wide">+ 학원 추가</button>
+
+      <div id="memo-box" class="memo-box">
+        <div class="memo-head">이달 메모</div>
+        <div id="memo-view" class="memo-view"></div>
+      </div>
+
+      <button id="load-prev" class="link"></button>
+    </main>
+  </section>
+
+  <!-- ===== 월별 기록 ===== -->
+  <section id="tab-history" class="tab">
+    <header class="top simple"><h1>월별 기록</h1></header>
+    <main><div id="history"></div></main>
+  </section>
+
+  <!-- ===== 백업 ===== -->
+  <section id="tab-backup" class="tab">
+    <header class="top simple"><h1>백업</h1></header>
+    <main>
+      <div class="panel">
+        <div id="backup-info"></div>
+        <button id="export" class="primary wide">내보내기 (백업 저장)</button>
+        <button id="export-new" class="link">다른 파일로 저장하기</button>
+        <button id="import" class="wide">불러오기 (백업 복원)</button>
+        <input id="import-file" type="file" hidden>
+        <p class="help">
+          백업 파일 하나에 모든 달의 기록이 들어갑니다. 내보내기를 누를 때마다 같은 파일을 최신 내용으로 덮어씁니다.
+          휴대폰을 바꾸거나 기록이 사라졌으면, 백업 파일을 새 휴대폰에 옮긴 뒤 [불러오기]를 누르세요.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">아이 관리</div>
+        <div id="kid-list"></div>
+        <button id="add-kid" class="wide">+ 아이 추가</button>
+      </div>
+
+      <p id="storage-info" class="help center"></p>
+    </main>
+  </section>
+
+  <!-- ===== 아래 탭 ===== -->
+  <nav id="tabbar">
+    <button data-tab="month" class="active"><span class="ico"><span class="emo">📅</span></span>이번 달</button>
+    <button data-tab="history"><span class="ico"><span class="emo">📊</span></span>월별 기록</button>
+    <button data-tab="backup"><span class="ico"><span class="emo">💾</span><i id="backup-dot" hidden></i></span>백업</button>
+  </nav>
+
+  <!-- ===== 아래에서 올라오는 창 (학원 수정, 메모, 확인) ===== -->
+  <div id="sheet-bg" hidden></div>
+  <div id="sheet" hidden></div>
+  <div id="dialog" hidden></div>
+
+  <div id="toast" hidden></div>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
